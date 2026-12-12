@@ -1,5 +1,7 @@
 # Arctic Run
 
+[**Play Arctic Run**](https://realcodebear.github.io/arctic-run/) · [**Explore the wolf model**](https://realcodebear.github.io/arctic-run/wolf.html)
+
 Run with eight Arctic wolves through a snow-covered forest, off a ridge and into a herd of reindeer. This 57-second animation runs in real time in the browser using Three.js and WebGL 2.
 
 ![The wolf pack jumping into a sunlit valley above the reindeer](docs/valley.jpg)

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wolf · 3D model viewer</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#f2f5fb;background:#11151b;font:14px system-ui,sans-serif}
+main{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+header,footer{display:flex;align-items:center;gap:12px;padding:15px 22px;background:#11151b}
+header{border-bottom:1px solid #303740}
+h1{font-size:16px;margin:0;font-weight:550;letter-spacing:.1px}
+small{font-size:12px;color:#adb9c7}
+header small{margin-right:auto}
+#stage{min-height:0;position:relative;background:radial-gradient(ellipse at 53% 42%,#3c4856,#181e27 77%)}
+canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+canvas:active{cursor:grabbing}
+#hint{position:absolute;bottom:17px;left:0;width:100%;text-align:center;pointer-events:none}
+footer{border-top:1px solid #303740;padding:16px 22px 22px;flex-wrap:wrap}
+select,button{font:inherit;color:inherit;background:#202730;cursor:pointer;border:1px solid #39434e;border-radius:7px;padding:8px 12px}
+button:hover,select:hover{background:#303c48}
+select{color-scheme:dark}
+#play{background:#c5e6f4;color:#111921;font-weight:600;min-width:80px}
+#scrub{flex:1;min-width:110px;accent-color:#b8dcec;cursor:pointer}
+#time{font:12px ui-monospace,monospace;color:#bac7d4}
+@media(max-width:670px){header,footer{padding:12px;gap:8px}header small{font-size:0}#scrub{order:-2;flex:1 1 calc(100% - 116px)}#time{order:-1}select,button{padding:8px;font-size:13px}#hint{font-size:11px}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>wolf.glb</h1><small id="meta">Original rig</small><button id="side">Side view</button><button id="home">Reset view</button></header>
+<div id="stage"><canvas></canvas><small id="hint">Loading model…</small></div>
+<footer>
+<select id="clip" aria-label="Animation"></select>
+<button id="play">Pause</button>
+<input id="scrub" aria-label="Animation time" type="range" min="0" max="1" step="any" value="0">
+<output id="time">0.00 / 0.00 s</output>
+<select id="speed" aria-label="Playback speed"><option value=".1">0.1×</option><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select>
+</footer>
+</main>
+<script type="module" src="/src/viewer.js"></script>
+</body></html>

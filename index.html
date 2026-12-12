@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1325">
+<link rel="icon" href="data:,"><title>Arctic Run</title>
+<style>
+*{box-sizing:border-box}body{background:#07132b;color:white;margin:0;overflow:hidden;font:13px system-ui,sans-serif}canvas{width:100vw;height:100dvh;display:block;touch-action:manipulation}
+#load{position:fixed;inset:0;display:grid;place-items:center;background:#081329;color:#c6dcf5;font-size:11px;text-transform:uppercase;letter-spacing:.25em}#load:empty{display:none}
+footer{position:fixed;bottom:0;left:0;right:0;display:flex;align-items:center;gap:16px;padding:48px max(20px,3.2vw) max(21px,env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(3,9,22,.65));opacity:0;transition:opacity .36s;pointer-events:none}
+.show footer,footer:focus-within{opacity:1;pointer-events:auto}body:not(.show){cursor:none}button{cursor:pointer;color:inherit;background:none;border:none;font:inherit;white-space:nowrap;padding:8px 2px}button:hover{color:#ffd39c}input{accent-color:#fff;flex:auto;min-width:26px;height:3px;cursor:pointer}time{font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap} @media(max-width:600px){footer{gap:9px;padding-inline:14px}#full{display:none}button{font-size:12px}}
+</style>
+</head>
+<body>
+<canvas aria-label="Arctic Run, a first-person flight through a wolf pack. Click to toggle sound. Space pauses playback."></canvas>
+<div id="load" role="status">Arctic Run</div>
+<footer aria-label="Playback">
+<button id="play">Pause</button>
+<time>0:00 / 0:57</time>
+<input type="range" aria-label="Seek" min="0" max="56.99" step=".01" value="0">
+<button id="audio">Sound off</button><button id="full">Fullscreen</button>
+</footer>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
